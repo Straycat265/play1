@@ -98,7 +98,8 @@ public class WSAsync implements WSImpl {
             }
             ProxyServer.Builder proxyBuilder = new ProxyServer.Builder(proxyHost, proxyPortInt);
             if (proxyUser != null) {
-                proxyBuilder.setRealm(new org.asynchttpclient.Realm.Builder(proxyUser, proxyPassword == null ? "" : proxyPassword).build());
+                proxyBuilder.setRealm(new org.asynchttpclient.Realm.Builder(proxyUser, proxyPassword == null ? "" : proxyPassword)
+                        .setScheme(org.asynchttpclient.Realm.AuthScheme.BASIC).build());
             }
             if (nonProxyHosts != null) {
                 String[] strings = nonProxyHosts.split("\\|");
